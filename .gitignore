@@ -37,8 +37,10 @@ venv.bak/
 .env
 .env.*
 
-# Vector DB storage / ChromaDB local cache
+# Vector DB storage / ChromaDB local cache & test databases
 chroma_db/
+*chroma*/
+*test_chroma*/
 *.sqlite3
 
 # IDEs and Editors
