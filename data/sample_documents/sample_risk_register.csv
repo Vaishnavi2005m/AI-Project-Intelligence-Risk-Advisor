@@ -1,0 +1,4 @@
+Risk_ID,Category,Description,Severity,Mitigation_Plan
+RSK-001,Technical,Third-party API latency exceeds SLA threshold during peak loads.,High,Implement in-memory caching and circuit breaker patterns.
+RSK-002,Resource,Key ML engineer availability constrained during model fine-tuning.,Medium,Cross-train secondary engineer and adjust sprint allocations.
+RSK-003,Schedule,Dependencies on client cloud infrastructure provisioning delayed.,High,Escalate to project sponsor and pre-configure local staging mocks.
