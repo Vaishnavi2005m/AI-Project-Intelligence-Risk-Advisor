@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional, Union
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-from src.rag.chunker import TextChunk
+from app.rag.chunker import TextChunk
 
 # Suppress Hugging Face symlink warning on Windows systems without developer mode
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"

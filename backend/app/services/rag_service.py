@@ -7,10 +7,16 @@ Document Ingestion -> Text Extraction -> Chunking -> Embedding Generation -> Vec
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-from src.ingestion.document_loader import Document, DocumentLoader
-from src.rag.chunker import DocumentChunker, TextChunk
-from src.rag.embedder import EmbeddingGenerator
-from src.rag.vector_store import VectorStore
+from app.core.config import (
+    CHUNK_OVERLAP,
+    CHUNK_SIZE,
+    CHROMA_PATH,
+    EMBEDDING_MODEL,
+)
+from app.ingestion.document_loader import Document, DocumentLoader
+from app.rag.chunker import DocumentChunker, TextChunk
+from app.rag.embedder import EmbeddingGenerator
+from app.rag.vector_store import VectorStore
 
 
 class RAGPipeline:
@@ -18,11 +24,11 @@ class RAGPipeline:
 
     def __init__(
         self,
-        chunk_size: int = 400,
-        chunk_overlap: int = 80,
-        embedding_model: str = "all-MiniLM-L6-v2",
+        chunk_size: int = CHUNK_SIZE,
+        chunk_overlap: int = CHUNK_OVERLAP,
+        embedding_model: str = EMBEDDING_MODEL,
         collection_name: str = "project_intelligence",
-        persist_directory: Optional[Union[str, Path]] = "chroma_db",
+        persist_directory: Optional[Union[str, Path]] = CHROMA_PATH,
         in_memory: bool = False,
     ) -> None:
         """Initialize the integrated pipeline components.

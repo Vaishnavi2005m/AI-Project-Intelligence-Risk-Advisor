@@ -6,12 +6,12 @@ Tests extracting text and metadata from PDF, DOCX, CSV, and TXT files.
 import sys
 from pathlib import Path
 
-# Ensure project root is in sys.path
+# Ensure backend folder is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
-from src.ingestion.document_loader import DocumentLoader
+from app.ingestion.document_loader import DocumentLoader
 
 
 def verify_all_formats() -> None:

@@ -8,15 +8,15 @@ import shutil
 import sys
 from pathlib import Path
 
-# Ensure project root is in sys.path
+# Ensure backend folder is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
-from src.ingestion.document_loader import DocumentLoader
-from src.rag.chunker import DocumentChunker, TextChunk
-from src.rag.embedder import EmbeddingGenerator
-from src.rag.vector_store import VectorStore
+from app.ingestion.document_loader import DocumentLoader
+from app.rag.chunker import DocumentChunker, TextChunk
+from app.rag.embedder import EmbeddingGenerator
+from app.rag.vector_store import VectorStore
 
 
 def verify_vector_store() -> None:

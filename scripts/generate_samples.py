@@ -1,6 +1,13 @@
 """Generate sample documents for all 4 supported formats: PDF, DOCX, CSV, TXT."""
 
+import sys
 from pathlib import Path
+
+# Ensure backend folder is in sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
+
 from docx import Document as DocxDocument
 import pandas as pd
 from reportlab.lib.pagesizes import letter
@@ -89,5 +96,5 @@ def create_sample_files(target_dir: Path) -> None:
 
 
 if __name__ == "__main__":
-    target = Path(__file__).resolve().parent.parent / "data" / "sample_documents"
+    target = PROJECT_ROOT / "data" / "sample_documents"
     create_sample_files(target)

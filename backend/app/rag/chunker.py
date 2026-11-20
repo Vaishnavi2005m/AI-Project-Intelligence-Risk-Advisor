@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 import uuid
 
-from src.ingestion.document_loader import Document
+from app.ingestion.document_loader import Document
 
 
 @dataclass

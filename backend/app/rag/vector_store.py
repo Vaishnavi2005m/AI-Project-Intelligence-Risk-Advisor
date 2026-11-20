@@ -9,7 +9,7 @@ from typing import Any, Dict, List, Optional, Union
 import chromadb
 from chromadb.api.models.Collection import Collection
 
-from src.rag.chunker import TextChunk
+from app.rag.chunker import TextChunk
 
 
 def sanitize_metadata(metadata: Dict[str, Any]) -> Dict[str, Union[str, int, float, bool]]:

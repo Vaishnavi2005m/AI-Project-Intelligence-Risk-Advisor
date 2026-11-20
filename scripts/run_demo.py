@@ -7,12 +7,19 @@ Document Upload -> Text Extraction -> Chunking -> Embedding Generation -> Vector
 import sys
 from pathlib import Path
 
-# Add project root to sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+# Add backend to sys.path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
-from src.pipeline import RAGPipeline
+from app.core.config import (
+    CHUNK_OVERLAP,
+    CHUNK_SIZE,
+    CHROMA_PATH,
+    EMBEDDING_MODEL,
+    SAMPLE_DOCS,
+)
+from app.services.rag_service import RAGPipeline
 
 
 def run_pipeline_demo() -> None:
@@ -20,19 +27,19 @@ def run_pipeline_demo() -> None:
     print("   AI PROJECT INTELLIGENCE & RISK ADVISOR - MILESTONE 1 PIPELINE")
     print("=" * 70)
 
-    samples_dir = PROJECT_ROOT / "data" / "sample_documents"
-    db_dir = PROJECT_ROOT / "chroma_db"
+    samples_dir = SAMPLE_DOCS
+    db_dir = CHROMA_PATH
 
     print(f"\n[STEP 1] Initializing Integrated RAG Pipeline...")
     print(f"  * Document Source   : {samples_dir}")
     print(f"  * Vector Persistence: {db_dir}")
-    print(f"  * Embedding Model   : all-MiniLM-L6-v2 (384-dimensional dense vectors)")
-    print(f"  * Chunk Configuration: chunk_size=300, chunk_overlap=60")
+    print(f"  * Embedding Model   : {EMBEDDING_MODEL} (384-dimensional dense vectors)")
+    print(f"  * Chunk Configuration: chunk_size={CHUNK_SIZE}, chunk_overlap={CHUNK_OVERLAP}")
 
     pipeline = RAGPipeline(
-        chunk_size=300,
-        chunk_overlap=60,
-        embedding_model="all-MiniLM-L6-v2",
+        chunk_size=CHUNK_SIZE,
+        chunk_overlap=CHUNK_OVERLAP,
+        embedding_model=EMBEDDING_MODEL,
         collection_name="project_intelligence_m1",
         persist_directory=db_dir,
     )

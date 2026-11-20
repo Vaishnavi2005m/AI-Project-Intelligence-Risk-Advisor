@@ -19,28 +19,42 @@ This project completes **Milestone 1** for the **AI Project Intelligence & Risk 
 ### Project Structure
 ```text
 Project/
-├── .gitignore
-├── requirements.txt
-├── README.md
-├── main.py                          # Integrated pipeline demonstration
-├── src/
-│   ├── __init__.py                  # Root package exports
-│   ├── pipeline.py                  # End-to-end RAGPipeline coordinator
+├── .env.example                     # Environment variables template
+├── .gitignore                       # Git ignore specifications
+├── requirements.txt                 # Project dependencies
+├── README.md                        # Project documentation
+├── PROJECT_GUIDE.md                 # Detailed execution and GitHub guide
+├── backend/
+│   └── app/
+│       ├── __init__.py              # Empty init to avoid circular imports
+│       ├── core/
+│       │   ├── __init__.py
+│       │   └── config.py            # Central project configurations
+│       ├── ingestion/
+│       │   ├── __init__.py
+│       │   └── document_loader.py   # Loaders for PDF, DOCX, CSV, TXT
+│       ├── rag/
+│       │   ├── __init__.py
+│       │   ├── chunker.py           # DocumentChunker & TextChunk
+│       │   ├── embedder.py          # EmbeddingGenerator (SentenceTransformer)
+│       │   └── vector_store.py      # VectorStore (ChromaDB)
+│       └── services/
+│           ├── __init__.py
+│           └── rag_service.py       # End-to-end RAGPipeline service
+├── data/
+│   └── sample_documents/            # Sample test files (.pdf, .docx, .csv, .txt)
+├── docs/
+│   └── milestone-1/                 # Documentation directory
+├── scripts/
 │   ├── generate_samples.py          # Synthetic test document generator
-│   ├── verify_ingestion.py          # Task 3 ingestion verification script
-│   ├── verify_chunker.py            # Task 4 chunking verification script
-│   ├── verify_embedder.py           # Task 4 embedding verification script
-│   ├── verify_integration.py        # Task 4 & Step 6 end-to-end verification
-│   ├── ingestion/
-│   │   ├── __init__.py
-│   │   └── document_loader.py       # Loaders for PDF, DOCX, CSV, TXT
-│   └── rag/
-│       ├── __init__.py
-│       ├── chunker.py               # DocumentChunker & TextChunk
-│       ├── embedder.py              # EmbeddingGenerator (SentenceTransformer)
-│       └── vector_store.py          # VectorStore (ChromaDB)
-└── data/
-    └── sample_documents/            # Sample test files (.pdf, .docx, .csv, .txt)
+│   ├── run_demo.py                  # Integrated pipeline demonstration
+│   └── verify_pipeline.py           # End-to-end pipeline verification
+├── tests/
+│   ├── test_ingestion.py            # Task 3 ingestion verification script
+│   ├── test_chunking.py             # Task 4 chunking verification script
+│   ├── test_embeddings.py           # Task 4 embedding verification script
+│   └── test_vector_store.py         # Task 4 vector store verification script
+└── chroma_db/                       # Local persistent ChromaDB storage
 ```
 
 ---
@@ -61,31 +75,33 @@ Project/
 
 ### Running the Project
 
+All commands should be executed from the project root directory:
+
 #### 1. Execute the Complete Integrated Pipeline Demonstration
 Runs the full workflow across all 4 document formats and performs sample semantic retrieval queries:
 ```powershell
-python main.py
+python scripts/run_demo.py
 ```
 
 #### 2. Run Individual Verification Tests
-Each module has its own independent verification suite:
+Each component has its own verification script:
 - **Document Ingestion (Task 3)**:
   ```powershell
-  python src/verify_ingestion.py
+  python tests/test_ingestion.py
   ```
 - **Document Chunking (Task 4)**:
   ```powershell
-  python src/verify_chunker.py
+  python tests/test_chunking.py
   ```
 - **Embedding Generation (Task 4)**:
   ```powershell
-  python src/verify_embedder.py
+  python tests/test_embeddings.py
   ```
 - **Vector Store Indexing (Task 4)**:
   ```powershell
-  python src/verify_vector_store.py
+  python tests/test_vector_store.py
   ```
-- **Full Integration (Step 6)**:
+- **Full End-to-End Pipeline Verification**:
   ```powershell
-  python src/verify_integration.py
+  python scripts/verify_pipeline.py
   ```

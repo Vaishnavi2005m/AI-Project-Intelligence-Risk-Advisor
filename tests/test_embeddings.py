@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 import numpy as np
 
-# Ensure project root is in sys.path
+# Ensure backend folder is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
 
-from src.ingestion.document_loader import DocumentLoader
-from src.rag.chunker import DocumentChunker
-from src.rag.embedder import EmbeddingGenerator
+from app.ingestion.document_loader import DocumentLoader
+from app.rag.chunker import DocumentChunker
+from app.rag.embedder import EmbeddingGenerator
 
 
 def cosine_similarity(v1: list, v2: list) -> float:

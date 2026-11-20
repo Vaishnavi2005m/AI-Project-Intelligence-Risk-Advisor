@@ -1,5 +1,6 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 
@@ -42,6 +43,9 @@ chroma_db/
 *chroma*/
 *test_chroma*/
 *.sqlite3
+
+# Uploads directory
+data/uploads/
 
 # IDEs and Editors
 .vscode/
