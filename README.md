@@ -23,7 +23,6 @@ Project/
 ├── .gitignore                       # Git ignore specifications
 ├── requirements.txt                 # Project dependencies
 ├── README.md                        # Project documentation
-├── PROJECT_GUIDE.md                 # Detailed execution and GitHub guide
 ├── backend/
 │   └── app/
 │       ├── __init__.py              # Empty init to avoid circular imports
