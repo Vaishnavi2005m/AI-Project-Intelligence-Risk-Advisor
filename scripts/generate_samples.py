@@ -1,24 +1,60 @@
-"""Generate sample documents for all 4 supported formats: PDF, DOCX, CSV, TXT."""
+"""Generate the 4 official sample project documents in data/sample_documents/."""
 
-import sys
+import csv
 from pathlib import Path
 
-# Ensure backend folder is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT / "backend") not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT / "backend"))
-
 from docx import Document as DocxDocument
-import pandas as pd
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SAMPLES_DIR = PROJECT_ROOT / "data" / "sample_documents"
 
-def create_sample_files(target_dir: Path) -> None:
-    target_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Plain Text (TXT)
-    txt_path = target_dir / "sample_project_overview.txt"
+def generate_samples() -> None:
+    SAMPLES_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 1. PDF: sample_architecture_brief.pdf
+    pdf_path = SAMPLES_DIR / "sample_architecture_brief.pdf"
+    c = canvas.Canvas(str(pdf_path), pagesize=letter)
+    text_obj = c.beginText(72, 720)
+    text_obj.setFont("Helvetica", 11)
+    for line in [
+        "Architecture Brief: Retrieval-Augmented Generation",
+        "1. Ingestion Layer: Extracts raw text and metadata across disparate formats.",
+        "2. Chunking Layer: Divides text into manageable overlapping semantic windows.",
+        "3. Embedding Layer: Encodes text chunks into dense vector representations.",
+        "4. Vector Store: Indexes vector embeddings with ChromaDB for nearest-neighbor search.",
+        "Source tracking ensures all stored chunks trace back to their origin files.",
+    ]:
+        text_obj.textLine(line)
+    c.drawText(text_obj)
+    c.save()
+
+    # 2. DOCX: sample_project_charter.docx
+    docx_path = SAMPLES_DIR / "sample_project_charter.docx"
+    doc = DocxDocument()
+    doc.add_heading("Project Charter: AI Intelligence Platform", level=1)
+    doc.add_paragraph(
+        "This document defines the high-level charter, scope boundaries, and operational "
+        "assumptions for the AI Project Intelligence and Risk Advisor system."
+    )
+    doc.add_heading("Scope Boundaries", level=2)
+    doc.add_paragraph(
+        "Milestone 1 focuses strictly on data ingestion (PDF, DOCX, CSV, TXT) and core "
+        "RAG pipeline components including chunking, embedding generation, and vector database indexing."
+    )
+    table = doc.add_table(rows=2, cols=3)
+    headers = ["Module", "Responsibility", "Format Support"]
+    row_vals = ["Ingestion Engine", "Extract clean text & metadata", "PDF, DOCX, CSV, TXT"]
+    for col_idx, val in enumerate(headers):
+        table.rows[0].cells[col_idx].text = val
+    for col_idx, val in enumerate(row_vals):
+        table.rows[1].cells[col_idx].text = val
+    doc.save(str(docx_path))
+
+    # 3. TXT: sample_project_overview.txt
+    txt_path = SAMPLES_DIR / "sample_project_overview.txt"
     txt_content = (
         "Project Intelligence & Risk Advisor - Project Overview\n"
         "====================================================\n\n"
@@ -29,72 +65,40 @@ def create_sample_files(target_dir: Path) -> None:
         "2. Retrieval-Augmented Generation (RAG) to provide grounded context for analysis.\n"
         "3. Proactive risk identification before project deadlines are jeopardized.\n"
     )
-    with open(txt_path, "w", encoding="utf-8") as f:
-        f.write(txt_content)
-    print(f"Created TXT: {txt_path.name}")
+    txt_path.write_text(txt_content, encoding="utf-8")
 
-    # 2. Tabular Data (CSV)
-    csv_path = target_dir / "sample_risk_register.csv"
-    risk_data = {
-        "Risk_ID": ["RSK-001", "RSK-002", "RSK-003"],
-        "Category": ["Technical", "Resource", "Schedule"],
-        "Description": [
+    # 4. CSV: sample_risk_register.csv
+    csv_path = SAMPLES_DIR / "sample_risk_register.csv"
+    rows = [
+        ["Risk_ID", "Category", "Description", "Severity", "Mitigation_Plan"],
+        [
+            "RSK-001",
+            "Technical",
             "Third-party API latency exceeds SLA threshold during peak loads.",
-            "Key ML engineer availability constrained during model fine-tuning.",
-            "Dependencies on client cloud infrastructure provisioning delayed.",
-        ],
-        "Severity": ["High", "Medium", "High"],
-        "Mitigation_Plan": [
+            "High",
             "Implement in-memory caching and circuit breaker patterns.",
+        ],
+        [
+            "RSK-002",
+            "Resource",
+            "Key ML engineer availability constrained during model fine-tuning.",
+            "Medium",
             "Cross-train secondary engineer and adjust sprint allocations.",
+        ],
+        [
+            "RSK-003",
+            "Schedule",
+            "Dependencies on client cloud infrastructure provisioning delayed.",
+            "High",
             "Escalate to project sponsor and pre-configure local staging mocks.",
         ],
-    }
-    df = pd.DataFrame(risk_data)
-    df.to_csv(csv_path, index=False)
-    print(f"Created CSV: {csv_path.name}")
+    ]
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerows(rows)
 
-    # 3. Word Document (DOCX)
-    docx_path = target_dir / "sample_project_charter.docx"
-    doc = DocxDocument()
-    doc.add_heading("Project Charter: AI Intelligence Platform", level=0)
-    doc.add_paragraph(
-        "This document defines the high-level charter, scope boundaries, and operational "
-        "assumptions for the AI Project Intelligence and Risk Advisor system."
-    )
-    doc.add_heading("Scope Boundaries", level=1)
-    doc.add_paragraph(
-        "Milestone 1 focuses strictly on data ingestion (PDF, DOCX, CSV, TXT) and core RAG pipeline "
-        "components including chunking, embedding generation, and vector database indexing."
-    )
-    table = doc.add_table(rows=1, cols=3)
-    hdr_cells = table.rows[0].cells
-    hdr_cells[0].text = "Module"
-    hdr_cells[1].text = "Responsibility"
-    hdr_cells[2].text = "Format Support"
-    row_cells = table.add_row().cells
-    row_cells[0].text = "Ingestion Engine"
-    row_cells[1].text = "Extract clean text & metadata"
-    row_cells[2].text = "PDF, DOCX, CSV, TXT"
-    doc.save(str(docx_path))
-    print(f"Created DOCX: {docx_path.name}")
-
-    # 4. PDF Document
-    pdf_path = target_dir / "sample_architecture_brief.pdf"
-    c = canvas.Canvas(str(pdf_path), pagesize=letter)
-    c.setFont("Helvetica-Bold", 16)
-    c.drawString(72, 750, "Architecture Brief: Retrieval-Augmented Generation")
-    c.setFont("Helvetica", 11)
-    c.drawString(72, 720, "1. Ingestion Layer: Extracts raw text and metadata across disparate formats.")
-    c.drawString(72, 700, "2. Chunking Layer: Divides text into manageable overlapping semantic windows.")
-    c.drawString(72, 680, "3. Embedding Layer: Encodes text chunks into dense vector representations.")
-    c.drawString(72, 660, "4. Vector Store: Indexes vector embeddings with ChromaDB for nearest-neighbor search.")
-    c.drawString(72, 630, "Source tracking ensures all stored chunks trace back to their origin files.")
-    c.showPage()
-    c.save()
-    print(f"Created PDF: {pdf_path.name}")
+    print(f"Generated 4 sample documents in {SAMPLES_DIR}")
 
 
 if __name__ == "__main__":
-    target = PROJECT_ROOT / "data" / "sample_documents"
-    create_sample_files(target)
+    generate_samples()

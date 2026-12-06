@@ -5,3 +5,13 @@ pandas>=2.2.0
 sentence-transformers>=3.0.0
 chromadb>=0.5.0
 reportlab
+
+# Milestone 2: Multi-Agent & LLM Integration (Ollama, Grok, Anthropic)
+anthropic>=0.39.0
+python-dotenv>=1.0.1
+requests>=2.32.0
+pydantic>=2.0.0
+
+# API & Web Server
+fastapi
+python-multipart

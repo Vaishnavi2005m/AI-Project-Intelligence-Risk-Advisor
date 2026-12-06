@@ -11,6 +11,7 @@ from app.core.config import (
     CHUNK_OVERLAP,
     CHUNK_SIZE,
     CHROMA_PATH,
+    DEFAULT_PROJECT_ID,
     EMBEDDING_MODEL,
 )
 from app.ingestion.document_loader import Document, DocumentLoader
@@ -20,7 +21,7 @@ from app.rag.vector_store import VectorStore
 
 
 class RAGPipeline:
-    """Orchestrates the complete Milestone 1 RAG workflow."""
+    """Orchestrates the complete Milestone 1 & 2 RAG workflow."""
 
     def __init__(
         self,
@@ -49,7 +50,9 @@ class RAGPipeline:
             in_memory=in_memory,
         )
 
-    def process_file(self, file_path: Union[str, Path]) -> Dict[str, Any]:
+    def process_file(
+        self, file_path: Union[str, Path], project_id: str = DEFAULT_PROJECT_ID
+    ) -> Dict[str, Any]:
         """Execute the end-to-end workflow on a single document file.
 
         Workflow:
@@ -60,6 +63,7 @@ class RAGPipeline:
 
         Args:
             file_path: Path to the target PDF, DOCX, CSV, or TXT file.
+            project_id: Project this document belongs to (keeps projects separate).
 
         Returns:
             Dictionary containing processing summary and chunk metrics.
@@ -68,6 +72,7 @@ class RAGPipeline:
 
         # Step 1: Text Extraction
         document = DocumentLoader.load_document(path)
+        document.metadata["project_id"] = project_id
 
         # Step 2: Document Chunking
         chunks = self.chunker.chunk_document(document)
@@ -80,13 +85,16 @@ class RAGPipeline:
 
         return {
             "file": path.name,
+            "project_id": project_id,
             "format": document.metadata.get("file_type"),
             "extracted_chars": len(document.text),
             "chunks_count": len(chunks),
             "total_indexed_now": self.vector_store.count(),
         }
 
-    def process_directory(self, directory_path: Union[str, Path]) -> Dict[str, Any]:
+    def process_directory(
+        self, directory_path: Union[str, Path], project_id: str = DEFAULT_PROJECT_ID
+    ) -> Dict[str, Any]:
         """Execute the end-to-end workflow on all supported documents in a directory.
 
         Workflow:
@@ -97,6 +105,7 @@ class RAGPipeline:
 
         Args:
             directory_path: Directory containing project documentation.
+            project_id: Project these documents belong to.
 
         Returns:
             Dictionary containing batch processing summary.
@@ -108,10 +117,14 @@ class RAGPipeline:
         if not documents:
             return {
                 "directory": str(dir_path),
+                "project_id": project_id,
                 "documents_loaded": 0,
                 "chunks_indexed": 0,
                 "total_indexed": self.vector_store.count(),
             }
+
+        for doc in documents:
+            doc.metadata["project_id"] = project_id
 
         # Step 2: Chunking
         chunks = self.chunker.chunk_documents(documents)
@@ -133,6 +146,7 @@ class RAGPipeline:
 
         return {
             "directory": str(dir_path),
+            "project_id": project_id,
             "documents_loaded": len(documents),
             "chunks_created": len(chunks),
             "total_indexed_in_db": self.vector_store.count(),
@@ -144,6 +158,7 @@ class RAGPipeline:
         query: str,
         n_results: int = 3,
         where: Optional[Dict[str, Any]] = None,
+        project_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Retrieve most relevant chunks for a natural language query.
 
@@ -153,12 +168,17 @@ class RAGPipeline:
             query: User search query string.
             n_results: Number of top results to return.
             where: Optional metadata filter dict.
+            project_id: Optional. Only search chunks of this project.
 
         Returns:
             List of result dicts with chunk_id, text, metadata, distance, and similarity score.
         """
         if not query.strip():
             return []
+
+        if project_id:
+            project_filter = {"project_id": project_id}
+            where = {"$and": [project_filter, where]} if where else project_filter
 
         # Generate query embedding using the same model consistently
         query_embedding = self.embedder.embed_text(query)

@@ -1,18 +1,26 @@
 # AI Project Intelligence & Risk Advisor
-## Infosys Springboard Virtual Internship 7.0 - Milestone 1
+## Infosys Springboard Virtual Internship 7.0 (Milestone 1 & 2)
 
 ### Overview
-This project completes **Milestone 1** for the **AI Project Intelligence & Risk Advisor** platform in strict adherence to official internship requirements:
+This project delivers **Milestone 1 & 2** for the **AI Project Intelligence & Risk Advisor** platform in strict adherence to official internship requirements:
 
-1. **Document Ingestion Module (Task 3)**:
+1. **Document Ingestion Module (Milestone 1 - Task 3)**:
    - Modular loaders for exactly 4 formats: **PDF**, **DOCX**, **CSV**, and **Plain Text (TXT)**.
    - Preserves source file metadata (filename, absolute path, format, page/row counts, character counts).
-2. **RAG Pipeline (Task 4)**:
-   - **Document Chunking**: Configurable `chunk_size` and `chunk_overlap` with natural boundary preservation and complete source lineage tracking.
+2. **RAG Pipeline (Milestone 1 - Task 4)**:
+   - **Document Chunking**: Configurable `chunk_size` (400) and `chunk_overlap` (80) with natural boundary preservation and complete source lineage tracking.
    - **Embedding Generation**: Local, open-source sentence transformer embeddings (`sentence-transformers/all-MiniLM-L6-v2`) generating 384-dimensional dense vectors with unit $L_2$ normalization.
-   - **Vector Store Indexing**: ChromaDB vector database (`chromadb`) supporting persistent local storage, cosine similarity indexing, and metadata-scoped querying.
-3. **End-to-End Workflow Integration (Step 6)**:
-   - `Document Upload -> Text Extraction -> Chunking -> Embedding Generation -> Vector Store Indexing`.
+   - **Vector Store Indexing**: ChromaDB vector database (`chromadb`) supporting persistent local storage, cosine similarity indexing (`hnsw:space: cosine`), and multi-project metadata isolation.
+3. **Multi-Agent Intelligence Pipeline (Milestone 2)**:
+   - **Scope and Deliverable Extraction Agent** (`ScopeExtractionAgent`): Identifies project goals, in-scope requirements, out-of-scope boundaries, deliverables with owners/due dates, and milestones.
+   - **Risk Detection and Delivery Forecasting Agent** (`RiskDetectionAgent`): Detects technical bottlenecks, latency SLA breaches, and delivery challenges; computes severity, probability, and grounded mitigations.
+   - **Blocker and Action Item Identification Agent** (`BlockerActionAgent`): Extracts active blockers, pending technical decisions, and assigned action items with deadlines from meeting notes and sprint updates.
+   - **Agent Orchestrator** (`AgentOrchestrator`): Coordinates sequential execution across all agents to compile a unified **`ProjectIntelligenceDossier`** with complete source citation audit trails (`[S1]`, `[S2]`).
+4. **Multi-Provider LLM Engine**:
+   - Pluggable `LLMClient` supporting **Grok (xAI)**, **Ollama (local open-source)**, **Anthropic Claude**, and an offline **Mock** provider.
+5. **Interactive Web Application & REST API**:
+   - Single-page drag-and-drop document upload portal (`frontend/index.html`).
+   - FastAPI backend server (`main.py`) exposing `POST /api/upload`, `GET /api/status`, `POST /api/analyze`, and interactive Swagger docs at `/docs`.
 
 ---
 
@@ -20,39 +28,53 @@ This project completes **Milestone 1** for the **AI Project Intelligence & Risk 
 ```text
 Project/
 ├── .env.example                     # Environment variables template
+├── .env                             # Private configuration (Grok / Ollama / Claude)
 ├── .gitignore                       # Git ignore specifications
 ├── requirements.txt                 # Project dependencies
 ├── README.md                        # Project documentation
+├── PROJECT_GUIDE.md                 # Detailed execution and GitHub guide
+├── main.py                          # Application launcher (starts web server)
 ├── backend/
 │   └── app/
-│       ├── __init__.py              # Empty init to avoid circular imports
+│       ├── __init__.py
 │       ├── core/
-│       │   ├── __init__.py
-│       │   └── config.py            # Central project configurations
+│       │   ├── config.py            # Central configurations & default parameters
+│       │   └── llm_client.py        # Unified LLM engine (Grok, Ollama, Claude, Mock)
 │       ├── ingestion/
-│       │   ├── __init__.py
 │       │   └── document_loader.py   # Loaders for PDF, DOCX, CSV, TXT
 │       ├── rag/
-│       │   ├── __init__.py
 │       │   ├── chunker.py           # DocumentChunker & TextChunk
 │       │   ├── embedder.py          # EmbeddingGenerator (SentenceTransformer)
-│       │   └── vector_store.py      # VectorStore (ChromaDB)
+│       │   ├── vector_store.py      # VectorStore (ChromaDB)
+│       │   └── retriever.py         # Semantic search with citation tracking
+│       ├── agents/
+│       │   ├── base_agent.py        # BaseAgent with context assembly
+│       │   ├── scope_agent.py       # Scope & Deliverable Extraction Agent
+│       │   ├── risk_agent.py        # Risk Detection & Delivery Forecasting Agent
+│       │   ├── blocker_agent.py     # Blocker & Action Item Agent
+│       │   └── orchestrator.py      # Multi-Agent Orchestrator
+│       ├── api/
+│       │   └── server.py            # FastAPI REST server & static file host
 │       └── services/
-│           ├── __init__.py
-│           └── rag_service.py       # End-to-end RAGPipeline service
+│           └── rag_service.py       # Integrated RAG pipeline service
+├── frontend/
+│   ├── index.html                   # Document upload web portal
+│   ├── style.css                    # Professional responsive stylesheet
+│   └── app.js                       # Upload controller with real-time stats
 ├── data/
-│   └── sample_documents/            # Sample test files (.pdf, .docx, .csv, .txt)
+│   ├── sample_documents/            # Sample test files (.pdf, .docx, .csv, .txt)
+│   └── uploads/                     # User uploaded files (isolated by project)
 ├── docs/
-│   └── milestone-1/                 # Documentation directory
+│   ├── BEGINNER_PROJECT_GUIDE.md    # Comprehensive architectural beginner guide
+│   └── milestone-1/                 # Submission reports & documentation
 ├── scripts/
-│   ├── generate_samples.py          # Synthetic test document generator
-│   ├── run_demo.py                  # Integrated pipeline demonstration
-│   └── verify_pipeline.py           # End-to-end pipeline verification
-├── tests/
-│   ├── test_ingestion.py            # Task 3 ingestion verification script
-│   ├── test_chunking.py             # Task 4 chunking verification script
-│   ├── test_embeddings.py           # Task 4 embedding verification script
-│   └── test_vector_store.py         # Task 4 vector store verification script
+│   ├── run_all_tests.py             # Unified test runner (12/12 suites)
+│   ├── run_agents_demo.py           # Multi-agent console demonstration
+│   ├── run_demo.py                  # Milestone 1 RAG pipeline demonstration
+│   ├── verify_pipeline.py           # End-to-end integration verification
+│   ├── generate_samples.py          # Synthetic sample document generator
+│   └── check_llm.py                 # LLM provider connectivity check
+├── tests/                           # 12 automated unit and integration test suites
 └── chroma_db/                       # Local persistent ChromaDB storage
 ```
 
@@ -76,31 +98,43 @@ Project/
 
 All commands should be executed from the project root directory:
 
-#### 1. Execute the Complete Integrated Pipeline Demonstration
-Runs the full workflow across all 4 document formats and performs sample semantic retrieval queries:
+#### 1. Start the Interactive Web Server (Browser Upload Portal)
 ```powershell
-python scripts/run_demo.py
+python main.py
+```
+- **Upload Portal**: Open [http://localhost:8000/](http://localhost:8000/) in your browser.
+- **Interactive API Documentation (Swagger)**: Available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+#### 2. Run the Multi-Agent Intelligence Console Demo (Milestone 2)
+```powershell
+python scripts/run_agents_demo.py
 ```
 
-#### 2. Run Individual Verification Tests
-Each component has its own verification script:
-- **Document Ingestion (Task 3)**:
-  ```powershell
-  python tests/test_ingestion.py
-  ```
-- **Document Chunking (Task 4)**:
-  ```powershell
-  python tests/test_chunking.py
-  ```
-- **Embedding Generation (Task 4)**:
-  ```powershell
-  python tests/test_embeddings.py
-  ```
-- **Vector Store Indexing (Task 4)**:
-  ```powershell
-  python tests/test_vector_store.py
-  ```
-- **Full End-to-End Pipeline Verification**:
-  ```powershell
-  python scripts/verify_pipeline.py
-  ```
+#### 3. Run All 12 Automated Verification Tests
+```powershell
+python scripts/run_all_tests.py
+```
+
+#### 4. Check Your LLM Connection (Grok / Ollama / Claude)
+```powershell
+python scripts/check_llm.py
+```
+
+---
+
+### Automated Verification Results (12/12 Passed)
+
+| Test Suite | Focus Area | Status |
+| :--- | :--- | :---: |
+| `tests/test_ingestion.py` | PDF, DOCX, CSV, TXT extraction & metadata | **PASS** |
+| `tests/test_chunking.py` | Sliding window, overlap, boundary preservation | **PASS** |
+| `tests/test_embeddings.py` | Sentence Transformers, 384-dim, unit normalization | **PASS** |
+| `tests/test_vector_store.py` | ChromaDB persistence, cosine indexing, nearest-neighbor | **PASS** |
+| `tests/test_project_id.py` | Multi-project workspace isolation | **PASS** |
+| `tests/test_llm_client.py` | Grok, Ollama, Anthropic, and Mock providers | **PASS** |
+| `tests/test_retriever.py` | Multi-query merging, citations, file-type filters | **PASS** |
+| `tests/test_scope_agent.py` | Scope, deliverables & milestone extraction | **PASS** |
+| `tests/test_risk_agent.py` | Risk categorization & delivery forecasting | **PASS** |
+| `tests/test_blocker_agent.py` | Blockers, decisions & action items | **PASS** |
+| `tests/test_agent_orchestrator.py` | End-to-end multi-agent coordination | **PASS** |
+| `tests/test_api.py` | Frontend serving, file uploads, & REST API | **PASS** |

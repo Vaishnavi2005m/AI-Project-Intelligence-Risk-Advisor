@@ -33,7 +33,23 @@ class EmbeddingGenerator:
         """
         self.model_name = model_name
         self.device = device
-        self._model = SentenceTransformer(model_name_or_path=model_name, device=device)
+        prev_offline = os.environ.get("HF_HUB_OFFLINE")
+        try:
+            os.environ["HF_HUB_OFFLINE"] = "1"
+            self._model = SentenceTransformer(
+                model_name_or_path=model_name, device=device, local_files_only=True
+            )
+        except Exception:
+            if prev_offline is None:
+                os.environ.pop("HF_HUB_OFFLINE", None)
+            else:
+                os.environ["HF_HUB_OFFLINE"] = prev_offline
+            self._model = SentenceTransformer(model_name_or_path=model_name, device=device)
+        finally:
+            if prev_offline is None:
+                os.environ.pop("HF_HUB_OFFLINE", None)
+            else:
+                os.environ["HF_HUB_OFFLINE"] = prev_offline
         # Use get_embedding_dimension with fallback for version compatibility
         if hasattr(self._model, "get_embedding_dimension"):
             self._dimension = self._model.get_embedding_dimension()

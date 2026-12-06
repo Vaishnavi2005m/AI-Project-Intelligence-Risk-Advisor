@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Project Intelligence &amp; Risk Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">
+        <span class="status-dot"></span>
+        <span id="systemStatusText">Connecting to backend...</span>
+      </div>
+      <h1 class="header-title">AI Project Intelligence &amp; Risk Advisor</h1>
+      
+    </header>
+
+    <!-- Milestone 1: Document Upload & RAG Ingestion -->
+    <section class="card upload-card">
+      <h2 class="card-title">1. Milestone 1 &mdash; Document Ingestion &amp; RAG Indexing</h2>
+      <p class="card-subtitle" style="margin-bottom: 14px;">Upload project artifacts (PDF, DOCX, CSV, TXT) to extract text, chunk, embed, and index into ChromaDB.</p>
+
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload document">
+        <div class="drop-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="drop-prompt"><strong>Click to browse</strong> or drag &amp; drop a file here</p>
+        <p class="drop-hint">Supported formats: PDF, DOCX, CSV, TXT (Max 25 MB)</p>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.csv,.txt" class="file-input">
+      </div>
+
+      <div id="selectedFileInfo" class="selected-file hidden">
+        <div class="file-tag" id="fileExtTag">DOC</div>
+        <div class="file-meta">
+          <span id="selectedFileName" class="file-name">filename.pdf</span>
+          <span id="selectedFileSize" class="file-size">0 KB</span>
+        </div>
+        <button type="button" id="clearFileBtn" class="btn-clear" title="Remove file">&times;</button>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" id="uploadBtn" class="btn btn-primary" disabled>
+          <span id="uploadBtnText">Upload &amp; Ingest into Knowledge Base</span>
+          <span id="uploadSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <div id="uploadAlert" class="alert hidden">
+        <span id="alertIcon" class="alert-icon">&#10003;</span>
+        <div class="alert-body">
+          <strong id="alertTitle">Success</strong>
+          <p id="alertMessage">File ingested.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestone 2: Multi-Agent Intelligence -->
+    <section class="card results-card">
+      <div class="results-header">
+        <div>
+          <h2 class="card-title">Multi-Agent Analysis</h2>
+          <p class="card-subtitle">Scope &amp; Deliverables Agent &bull; Risk &amp; Delivery Forecast Agent &bull; Blocker &amp; Action Agent</p>
+        </div>
+        <button type="button" id="analyzeBtn" class="btn btn-secondary">
+          <span id="analyzeBtnText">Run Multi-Agent Analysis</span>
+          <span id="analyzeSpinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <div id="analyzeAlert" class="alert error hidden" style="margin-bottom: 16px;">
+        <span class="alert-icon">!</span>
+        <div class="alert-body">
+          <strong>Analysis Error</strong>
+          <p id="analyzeErrorMessage"></p>
+        </div>
+      </div>
+
+      <!-- Summary Banner -->
+      <div id="summaryBanner" class="summary-banner hidden">
+        <div class="summary-stat">
+          <span class="stat-num" id="statChunks">-</span>
+          <span class="stat-lbl">Indexed Chunks</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-num" id="statRisks">-</span>
+          <span class="stat-lbl">Risks Detected</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-num" id="statBlockers">-</span>
+          <span class="stat-lbl">Active Blockers</span>
+        </div>
+        <div class="summary-stat">
+          <span class="stat-num" id="statConfidence">-</span>
+          <span class="stat-lbl">Delivery Confidence</span>
+        </div>
+      </div>
+
+      <!-- Agent Output Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="scopeTab">Scope &amp; Deliverables</button>
+        <button class="tab" data-tab="riskTab">Risks &amp; Forecast</button>
+        <button class="tab" data-tab="blockerTab">Blockers &amp; Actions</button>
+      </div>
+
+      <div id="scopeTab" class="tab-content active">
+        <div id="scopeContent" class="content-box">
+          <p class="placeholder-text">Click "Run Multi-Agent Analysis" to extract project goals, scope boundaries, deliverables, milestones, and roles.</p>
+        </div>
+      </div>
+
+      <div id="riskTab" class="tab-content">
+        <div id="riskContent" class="content-box">
+          <p class="placeholder-text">Click "Run Multi-Agent Analysis" to detect schedule/technical risks, mitigations, and delivery forecast.</p>
+        </div>
+      </div>
+
+      <div id="blockerTab" class="tab-content">
+        <div id="blockerContent" class="content-box">
+          <p class="placeholder-text">Click "Run Multi-Agent Analysis" to extract active blockers, pending decisions, and action items.</p>
+        </div>
+      </div>
+
+      <div id="sourcesFooter" class="item-meta hidden" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+        <strong>Grounded Sources:</strong> <span id="sourcesList"></span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Infosys Springboard Virtual Internship 7.0 &bull; AI Project Intelligence &amp; Risk Advisor (Milestones 1 &amp; 2)</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

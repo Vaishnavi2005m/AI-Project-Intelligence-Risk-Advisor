@@ -129,12 +129,16 @@ class DocumentChunker:
         """
         raw_chunks = self._split_text_with_overlap(document.text)
         filename = document.metadata.get("filename", "unknown")
+        # When a project_id is present, it is part of the chunk ID so that two projects
+        # can upload files with the same name without overwriting each other.
+        project_id = document.metadata.get("project_id")
+        id_prefix = f"{project_id}__{filename}" if project_id else filename
         total_chunks = len(raw_chunks)
 
         text_chunks: List[TextChunk] = []
         for idx, chunk_info in enumerate(raw_chunks):
             # Create a deterministic, human-readable chunk_id
-            chunk_id = f"{filename}_chunk_{idx}"
+            chunk_id = f"{id_prefix}_chunk_{idx}"
 
             # Copy parent metadata and add chunk-specific attributes
             metadata = dict(document.metadata)
