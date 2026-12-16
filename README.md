@@ -386,7 +386,9 @@ Testing combines isolated `unittest` module tests, FastAPI `TestClient` integrat
 
 ## 17. Application Screenshots
 
-All screenshots below were captured directly from the live running FastAPI + Chrome browser application (`1440x960`) using the official project sample artifacts:
+All screenshots below were captured from the running FastAPI application using the official project sample documents and the offline `mock` LLM provider. They demonstrate the application's interface, document ingestion workflow, multi-agent analysis views, project health assessment, generated documentation, and AI assistant interactions.
+
+**Note:** AI-generated outputs shown in these screenshots were produced using the context-grounded mock provider, not a live external LLM API.
 
 ### Dashboard Overview & Risk Analysis (Light & Dark Themes)
 | Dashboard Landing Page | Dedicated Risk Analysis (Dark Theme) |
