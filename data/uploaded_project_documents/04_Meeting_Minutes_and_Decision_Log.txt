@@ -1,0 +1,193 @@
+NORTHSTAR DIGITAL SERVICES PVT. LTD.
+ENTERPRISE SERVICE DESK & ASSET MANAGEMENT SYSTEM (ESDAMS)
+MEETING MINUTES AND PROJECT DECISION LOG
+Official Governance Minutes, Action Item Tracker, Escalated Issues, Decision Register & Change Control Log
+
+DISCLOSURE & SIMULATION NOTICE: All organizations (Northstar Digital Services Pvt. Ltd., Meridian Financial Services Ltd.), personnel, financial figures, system metrics, and project artifacts referenced in this document are entirely fictional and authored specifically for enterprise Retrieval-Augmented Generation (RAG) evaluation and multi-document reasoning benchmarks.
+
+
+Document Title | Meeting Minutes and Project Decision Log
+------------------------------------------------------------
+Document ID | DOC-ESDAMS-004
+Version Number | 1.5 (Updated through May 12, 2026)
+Client Organization | Meridian Financial Services Ltd.
+Delivery Organization | Northstar Digital Services Pvt. Ltd.
+Project Code | PRJ-MFS-ESDAMS-2026
+Prepared By | Priya Nair (Scrum Master) & Aarav Sharma (Project Manager)
+Reviewed By | Rohan Kulkarni (Business Analyst) & Devendra Rao (Product Owner)
+Approval Status | Active Governance Log
+Effective Date | May 12, 2026
+
+TABLE OF CONTENTS
+
+Section | Section Title | Approx. Page
+------------------------------------------------------------
+1.0 | Document Control & Governance Meeting Overview | 2
+2.0 | Stakeholder Meeting Participants Directory | 2
+3.0 | Detailed Project Meeting Minutes (MTG-001 to MTG-008) | 3
+4.0 | Consolidated Action Items & Pending Actions Tracker | 6
+5.0 | Escalated Issues Summary | 6
+6.0 | Formal Project Decision Register (DEC-001 to DEC-008) | 7
+7.0 | Approved & Pending Change Requests Log (CR-001 to CR-003) | 7
+
+1.0 DOCUMENT CONTROL & GOVERNANCE MEETING OVERVIEW
+This document records formal governance meetings, technical architecture reviews, sprint ceremonies, client feedback sessions, binding project decisions, action items, and scope change requests for the Enterprise Service Desk & Asset Management System (ESDAMS) project between Northstar Digital Services Pvt. Ltd. and Meridian Financial Services Ltd.
+
+Version | Date | Author | Summary of Update
+------------------------------------------------------------
+1.0 | Jan 16, 2026 | Priya Nair | Added Project Kick-off (MTG-001) and Requirements Workshop (MTG-002) minutes.
+1.2 | Feb 27, 2026 | Priya Nair, Aarav Sharma | Recorded Sprint 2 Planning (MTG-003), Technical Review (MTG-004), and DEC-004 / CR-001.
+1.4 | Apr 10, 2026 | Priya Nair | Added Sprint 3 Review (MTG-005), Client Feedback (MTG-006), Risk Review (MTG-007), and CR-002.
+1.5 | May 12, 2026 | Aarav Sharma, Priya Nair | Added Sprint 5 Mid-Sprint Progress & Escalation Review (MTG-008) and CR-003 assessment.
+
+2.0 STAKEHOLDER MEETING PARTICIPANTS DIRECTORY
+
+Participant Name | Role | Organization | Email / Governance Group
+------------------------------------------------------------
+Rajeshwari Menon | Chief Information Officer (Executive Sponsor) | Meridian Financial Services | r.menon@meridianfin.com (Steering Committee)
+Devendra Rao | VP of IT Operations (Product Owner) | Meridian Financial Services | d.rao@meridianfin.com (Core Governance)
+Sunita Chaturvedi | Head of InfoSec & Compliance | Meridian Financial Services | s.chaturvedi@meridianfin.com (Security & Architecture)
+Manish Tiwari | Infrastructure & Asset Manager | Meridian Financial Services | m.tiwari@meridianfin.com (Operations & Migration SME)
+Aarav Sharma | Project Manager | Northstar Digital Services | aarav.sharma@northstardigital.in (Core Governance)
+Priya Nair | Scrum Master | Northstar Digital Services | priya.nair@northstardigital.in (Scrum & Delivery)
+Rohan Kulkarni | Business Analyst | Northstar Digital Services | rohan.kulkarni@northstardigital.in (Requirements & UAT)
+Vikram Deshmukh | Technical Lead | Northstar Digital Services | vikram.d@northstardigital.in (Architecture & Dev)
+Ananya Iyer | Senior Frontend Developer | Northstar Digital Services | ananya.iyer@northstardigital.in (Frontend Squad)
+Siddharth Verma | Frontend Developer | Northstar Digital Services | siddharth.v@northstardigital.in (Frontend Squad)
+Karthik Menon | Senior Backend Developer | Northstar Digital Services | karthik.menon@northstardigital.in (Backend Squad)
+Neha Patil | QA Engineer | Northstar Digital Services | neha.patil@northstardigital.in (Quality Assurance)
+
+3.0 DETAILED PROJECT MEETING MINUTES
+MTG-001: Project Kick-off Meeting
+Date / Time / Venue: January 05, 2026 | 11:00 AM – 12:30 PM IST | Mumbai HQ & MS Teams
+Attendees: Rajeshwari Menon, Devendra Rao, Sunita Chaturvedi, Manish Tiwari (Meridian); Aarav Sharma, Priya Nair, Rohan Kulkarni, Vikram Deshmukh (Northstar)
+Agenda: 1. Charter sign-off; 2. Confirm 6-month delivery roadmap (Jan 05 – Jun 26, 2026); 3. Align on AWS ap-south-1 cloud provisioning (DEP-001) and Scrum cadence.
+Discussion Summary: Executive Sponsor Rajeshwari Menon formally authorized the ESDAMS Project Charter (DOC-ESDAMS-001) with a fixed-capacity budget of USD 485,000. Both teams confirmed bi-weekly backlog refinements and 4-week sprints. Sunita Chaturvedi emphasized strict AWS ap-south-1 Mumbai data residency (CON-002) and requested an architecture security review before Sprint 2.
+Decisions Made:
+DEC-001: Approved Project Charter v1.2 and locked June 19, 2026 as target production go-live.
+DEC-002: Established every Friday 4:00 PM IST for weekly status reporting.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-001 | Provision non-prod AWS VPC, RDS PostgreSQL 16 & ECS Fargate dev/QA clusters (DEP-001). | Devendra Rao / Meridian Cloud Ops | Jan 23, 2026 | Closed
+ACT-002 | Publish GitLab repository structure, CI/CD templates, and Scrum ceremony invites. | Priya Nair & Vikram Deshmukh | Jan 09, 2026 | Closed
+
+MTG-002: Requirements Elicitation & SRS Baseline Workshop
+Date / Time / Venue: January 14, 2026 | 02:00 PM – 04:30 PM IST | MS Teams
+Attendees: Devendra Rao, Manish Tiwari, Sunita Chaturvedi (Meridian); Rohan Kulkarni, Aarav Sharma, Vikram Deshmukh, Neha Patil (Northstar)
+Agenda: 1. Finalize functional requirements for Ticket, Asset, SLA, and RBAC modules; 2. Validate Priority matrix (BR-001) and SLA targets.
+Discussion Summary: Rohan Kulkarni walked through SRS v0.9. Manish Tiwari confirmed that 4,800+ hardware assets across 14 branches must support historical custody logs and warranty alerts. Devendra Rao approved the 4-tier SLA matrix (P1: 15m/4h, P2: 30m/8h, P3: 2h/24h, P4: 8h/72h) with automatic timer pause during 'Pending User' or 'Pending Vendor' states.
+Decisions Made:
+DEC-003: Baselined SRS v1.0 (DOC-ESDAMS-002) covering FR-001 through FR-024 and NFR-001 through NFR-010.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-003 | Distribute signed SRS v1.0 baseline and finalize Sprint 1 & Sprint 2 backlog stories. | Rohan Kulkarni | Jan 16, 2026 | Closed
+ACT-004 | Share sample legacy Remedy ticket schema and branch Excel asset headers. | Manish Tiwari | Feb 10, 2026 | Closed
+
+MTG-003: Sprint 2 Planning Meeting (Ticket Management & Routing)
+Date / Time / Venue: February 02, 2026 | 10:00 AM – 01:00 PM IST | Northstar Delivery Center
+Attendees: Devendra Rao (PO); Aarav Sharma, Priya Nair, Rohan Kulkarni, Vikram Deshmukh, Ananya Iyer, Siddharth Verma, Karthik Menon, Neha Patil (Northstar)
+Agenda: 1. Review Sprint 1 velocity (39 pts); 2. Commit Sprint 2 backlog (US-004 to US-009, 52 pts); 3. Finalize automated ticket routing logic (FR-005).
+Discussion Summary: Following 100% completion of Sprint 1, the team committed 52 story points for Sprint 2 focused on end-user ticket submission, S3 attachments, lifecycle state validation, and automated skill-weighted round-robin assignment (US-006). Vikram Deshmukh detailed the database locking strategy to prevent race conditions during concurrent ticket assignment.
+Decisions Made:
+DEC-005: Approved skill-weighted round-robin algorithm with active P1/P2 load tie-breaker for automated L1/L2 ticket routing (FR-005).
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-005 | Implement ClamAV container sidecar for S3 attachment malware scanning (VR-002). | Karthik Menon | Feb 13, 2026 | Closed
+
+MTG-004: Technical Architecture & Security Review Meeting
+Date / Time / Venue: February 18, 2026 | 03:00 PM – 04:30 PM IST | MS Teams
+Attendees: Sunita Chaturvedi, Devendra Rao (Meridian); Vikram Deshmukh, Aarav Sharma, Karthik Menon (Northstar)
+Agenda: 1. Review InfoSec audit log retention requirements; 2. Evaluate replacing standalone JWT user store with Meridian Azure AD OIDC SSO.
+Discussion Summary: Sunita Chaturvedi mandated that employee authentication must integrate directly with Meridian's Microsoft Entra ID (Azure AD) via OAuth2/OIDC rather than maintaining separate local passwords for 2,400 staff, and required monthly PostgreSQL table partitioning on audit_logs to support 7-year compliance archiving. Vikram Deshmukh confirmed partitioning could be applied immediately, while Azure AD OIDC SSO (13 pts) would be scheduled into Sprint 5 once InfoSec provisions the OIDC sandbox (DEP-003).
+Decisions Made:
+DEC-004: Mandated PostgreSQL 16 monthly range partitioning on audit_logs (NFR-004) and approved CR-001 shifting employee authentication to Azure AD OIDC SSO (FR-002) in Sprint 5.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-006 | Update SRS (FR-002, NFR-004) and add US-021 (13 pts) to Sprint 5 backlog. | Rohan Kulkarni & Priya Nair | Feb 20, 2026 | Closed
+ACT-007 | Provision Azure AD OIDC sandbox app registration and share client metadata (DEP-003). | Sunita Chaturvedi | Apr 10, 2026 | Closed (Late: Apr 24)
+
+MTG-005: Sprint 3 Review & Asset Module Demo
+Date / Time / Venue: March 27, 2026 | 02:30 PM – 04:00 PM IST | MS Teams
+Attendees: Devendra Rao, Manish Tiwari (Meridian); Full 8-Member Northstar Scrum Team
+Agenda: 1. Demonstrate IT Asset Registry (US-010), Custody Ledger (US-011), and Ticket-Asset Linking (US-012); 2. Capture operational feedback.
+Discussion Summary: Siddharth Verma and Ananya Iyer demonstrated asset creation, custody transfers, and the live hardware context panel inside support tickets. Devendra Rao and Manish Tiwari accepted US-010, US-011, and US-012, noting that asset context visibility would cut hardware triage times significantly.
+Decisions Made:
+Accepted Sprint 3 core asset stories (29 pts); scheduled 3-day extension to finalize QR tag and bulk CSV import enhancements (CR-002).
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-008 | Complete QA sign-off on QR label PDF generator (US-013) and bulk CSV validator (US-014). | Neha Patil & Vikram Deshmukh | Mar 30, 2026 | Closed
+
+MTG-006: Client Feedback & Scope Change Review Meeting
+Date / Time / Venue: March 25, 2026 | 11:30 AM – 12:30 PM IST | MS Teams
+Attendees: Devendra Rao, Manish Tiwari (Meridian); Aarav Sharma, Rohan Kulkarni, Vikram Deshmukh (Northstar)
+Agenda: 1. Evaluate Meridian request for printable QR/Barcode asset tags and 2,000-row bulk CSV asset onboarding ahead of physical branch audits.
+Discussion Summary: Manish Tiwari explained that physical asset verification across 14 branches requires printable QR labels on laptops/monitors and a bulk CSV upload tool with pre-commit duplicate validation. Aarav Sharma assessed the effort at 13 story points, absorbed within existing capacity by extending Milestone M3 by 3 calendar days (to Mar 30) without impacting the June 19 go-live date.
+Decisions Made:
+DEC-006: Approved Change Request CR-002 adding FR-014 (QR Asset Tags) and FR-015 (Bulk CSV Asset Import), adjusting Milestone M3 completion from Mar 27 to Mar 30, 2026.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-009 | Deliver sanitized legacy Remedy SQL export and 11 branch asset spreadsheets for migration prep (DEP-004). | Manish Tiwari | Apr 17, 2026 | Closed (Late: Apr 29)
+
+MTG-007: Mid-Project Risk & Quality Review Meeting
+Date / Time / Venue: April 22, 2026 | 04:00 PM – 05:15 PM IST | MS Teams
+Attendees: Devendra Rao, Sunita Chaturvedi, Manish Tiwari (Meridian); Aarav Sharma, Priya Nair, Vikram Deshmukh, Neha Patil (Northstar)
+Agenda: 1. Review Sprint 4 SLA Engine status; 2. Assess late delivery of DEP-003 (Azure AD sandbox) and DEP-004 (Legacy data dumps); 3. Review Risk Register.
+Discussion Summary: Aarav Sharma escalated that DEP-003 (Azure AD sandbox) and DEP-004 (legacy asset CSVs) missed their April 10 and April 17 target dates. Preliminary inspection of sample branch spreadsheets revealed ~18% missing serial numbers and inconsistent date formats (RISK-001). Additionally, regional holiday calendar edge cases added 2 days to Sprint 4 SLA timer verification (Milestone M4 moved from Apr 24 to Apr 26).
+Decisions Made:
+DEC-007: Approved 2-day adjustment for Milestone M4 (Apr 26) and mandated automated Python/SQL pre-migration data cleansing rules for legacy branch CSVs.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-010 | Provide missing serial numbers and standardized branch codes for 640 flagged legacy asset rows. | Manish Tiwari | May 08, 2026 | Overdue / In Progress
+ACT-011 | Schedule pre-production penetration test window with Meridian InfoSec vendor. | Sunita Chaturvedi & Aarav Sharma | May 29, 2026 | Open
+
+MTG-008: Project Progress & Sprint 5 Escalation Review
+Date / Time / Venue: May 12, 2026 | 03:00 PM – 04:15 PM IST | MS Teams
+Attendees: Rajeshwari Menon, Devendra Rao, Sunita Chaturvedi, Manish Tiwari (Meridian); Aarav Sharma, Priya Nair, Vikram Deshmukh, Karthik Menon (Northstar)
+Agenda: 1. Review Sprint 5 progress (Week 3); 2. Resolve Azure AD OIDC group claim blocker (ISSUE-001); 3. Review CR-003 (Executive SLA PDF Digest).
+Discussion Summary: Northstar demonstrated completed operational dashboards (US-018) and report exports (US-019). However, Vikram Deshmukh reported that US-021 (Azure AD SSO) is blocked because Meridian's OIDC sandbox token omits the custom 'groups' claim required for RBAC role mapping (ISSUE-001). Manish Tiwari reported 420 of 640 malformed asset rows have been cleaned, with 220 remaining (RISK-001). Rajeshwari Menon requested an automated weekly executive SLA summary email (CR-003), deferred to post-launch v1.1 to protect the June 19 go-live.
+Decisions Made:
+DEC-008: Deferred CR-003 (Weekly Executive PDF Digest) to Phase 1.1 (July 2026) to safeguard June 19 go-live; mandated 48-hour SLA for Meridian IAM team to fix Azure AD OIDC group claims.
+
+Action ID | Action Item Description | Responsible Owner | Due Date | Status
+------------------------------------------------------------
+ACT-012 | Update Azure AD Enterprise App manifest to emit 'groups' claim in ID/access tokens (ISSUE-001). | Sunita Chaturvedi / Meridian IAM | May 15, 2026 | Open (Critical)
+ACT-013 | Complete remaining 220 branch asset serial number reconciliations for final staging ETL run. | Manish Tiwari | May 18, 2026 | Open
+
+4.0 CONSOLIDATED PENDING & OVERDUE ACTIONS TRACKER
+
+Action ID | Meeting Ref | Pending Action Summary | Owner | Due Date | Current Status
+------------------------------------------------------------
+ACT-010 | MTG-007 | Remediate 640 malformed legacy asset rows (420 done, 220 remaining). | Manish Tiwari (Meridian) | May 08, 2026 | Overdue — Active
+ACT-012 | MTG-008 | Configure Azure AD OIDC token 'groups' claim for RBAC role mapping. | Sunita Chaturvedi (Meridian) | May 15, 2026 | Open — Critical
+ACT-013 | MTG-008 | Deliver final 220 cleaned asset records for Sprint 5 staging ETL. | Manish Tiwari (Meridian) | May 18, 2026 | Open — In Progress
+ACT-011 | MTG-007 | Confirm external penetration test dates for Sprint 6 hardening. | Sunita Chaturvedi / Aarav | May 29, 2026 | Open — Scheduled
+
+5.0 ESCALATED ISSUES SUMMARY
+Two active operational blockers were formally escalated to Meridian Executive Sponsor Rajeshwari Menon during MTG-008 on May 12, 2026: (1) ISSUE-001 — Missing Azure AD OIDC 'groups' claim blocking Sprint 5 story US-021 (FR-002 SSO Login); and (2) ISSUE-002 — Incomplete legacy asset serial numbers across 3 regional branch spreadsheets delaying final ETL verification (US-020 / FR-024). Detailed root-cause and recovery plans are tracked in DOC-ESDAMS-005.
+6.0 FORMAL PROJECT DECISION REGISTER
+
+Decision ID | Date | Meeting | Decision Description | Impact on Scope / Timeline / Architecture | Approved By
+------------------------------------------------------------
+DEC-001 | Jan 05, 2026 | MTG-001 | Approved Project Charter v1.2, USD 485k budget & Jun 19, 2026 go-live. | Established baseline 6-month delivery schedule. | Rajeshwari Menon
+DEC-002 | Jan 05, 2026 | MTG-001 | Mandated weekly Friday status reporting & bi-weekly backlog grooming. | Standardized governance cadence across teams. | Aarav Sharma / Devendra
+DEC-003 | Jan 14, 2026 | MTG-002 | Baselined IEEE SRS v1.0 (FR-001..FR-024, NFR-001..NFR-010). | Locked functional & SLA matrix baseline. | Devendra Rao
+DEC-004 | Feb 18, 2026 | MTG-004 | Mandated PostgreSQL 16 audit_logs partitioning & Azure AD OIDC SSO. | Updated NFR-004 & FR-002; added US-021 to Sprint 5. | Sunita Chaturvedi
+DEC-005 | Feb 02, 2026 | MTG-003 | Adopted skill-weighted round-robin routing with P1/P2 load tie-breaker. | Defined FR-005 automated assignment engine logic. | Devendra Rao / Vikram
+DEC-006 | Mar 25, 2026 | MTG-006 | Approved QR asset tags (FR-014) & bulk CSV asset import (FR-015). | Added 13 pts (CR-002); extended M3 by 3 days to Mar 30. | Devendra Rao
+DEC-007 | Apr 22, 2026 | MTG-007 | Adjusted Milestone M4 to Apr 26 & mandated pre-ETL CSV cleansing. | Absorbed 2-day holiday SLA fix; mitigated RISK-001. | Devendra Rao / Aarav
+DEC-008 | May 12, 2026 | MTG-008 | Deferred CR-003 (Executive PDF Digest) to v1.1; set 48h IAM fix SLA. | Protected Jun 19 go-live from late scope creep. | Rajeshwari Menon
+
+7.0 CHANGE REQUESTS LOG
+
+CR ID | Request Title | Requested By | Effort Impact | Schedule / Cost Impact | Status & Decision Ref
+------------------------------------------------------------
+CR-001 | Replace custom employee JWT login with Azure AD OIDC SSO | Sunita Chaturvedi (InfoSec) | +13 Story Points (US-021) | Scheduled in Sprint 5; $0 cost impact (capacity balanced). | Approved (DEC-004)
+CR-002 | Add QR/Barcode Asset Tagging & 2,000-row Bulk CSV Asset Import | Manish Tiwari (Asset Mgr) | +13 Story Points (US-013, US-014) | Extended M3 by +3 days (Mar 30); $0 cost impact. | Approved (DEC-006)
+CR-003 | Automated Weekly Executive SLA Summary PDF Email Digest | Rajeshwari Menon (CIO) | +8 Story Points | Deferred to Release v1.1 (July 2026) to protect Jun 19 launch. | Deferred (DEC-008)

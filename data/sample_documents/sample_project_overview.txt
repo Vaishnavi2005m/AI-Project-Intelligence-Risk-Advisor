@@ -1,0 +1,9 @@
+Project Intelligence & Risk Advisor - Project Overview
+====================================================
+
+The AI Project Intelligence & Risk Advisor is designed to assist software delivery
+teams by analyzing historical sprint data, project documentation, and risk registers.
+Key objectives include:
+1. Real-time extraction of project documentation across diverse formats.
+2. Retrieval-Augmented Generation (RAG) to provide grounded context for analysis.
+3. Proactive risk identification before project deadlines are jeopardized.

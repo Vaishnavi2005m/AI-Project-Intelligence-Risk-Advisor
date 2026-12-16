@@ -1,0 +1,26 @@
+Story ID,SRS Ref,User Story Title & Summary,Priority,Pts,Sprint,Status
+US-001,FR-001,Break-glass Admin Login with Bcrypt & TOTP MFA,High,5,Sprint 1,Done
+US-002,FR-003,Granular 5-Role RBAC Authorization Framework & Route Guards,High,13,Sprint 1,Done
+US-003,"FR-004, NFR-004",Partitioned PostgreSQL 16 Schema & Immutable Audit Logging,High,13,Sprint 1,Done
+US-022,"NFR-005, NFR-010","AWS VPC/ECS CI/CD Pipeline, TLS 1.3 & AES-256 Setup",High,8,Sprint 1,Done
+US-004,FR-006,End-User Self-Service Ticket Submission & S3 Attachment Upload,High,13,Sprint 2,Done
+US-005,FR-007,Ticket ID Generator & Lifecycle State Machine Workflow,High,8,Sprint 2,Done
+US-006,FR-005,Automated Skill-Weighted Round-Robin Ticket Routing Engine,High,13,Sprint 2,Done
+US-007,FR-005,Supervisor Manual Ticket Queue & Engineer Reassignment UI,High,5,Sprint 2,Done
+US-008,"FR-008, FR-009",Internal Work Notes & Master-Child Incident Linking,Medium,8,Sprint 2,Done
+US-009,FR-010,"User Resolution Confirmation, CSAT Rating & 5-Day Auto-Close",High,5,Sprint 2,Done
+US-010,FR-011,IT Hardware & Software License Central Asset Registry CRUD,High,13,Sprint 3,Done
+US-011,FR-012,Asset State Lifecycle & Employee Custody History Ledger,High,8,Sprint 3,Done
+US-012,FR-013,Ticket-to-Asset Association & Engineer Hardware Context Panel,High,8,Sprint 3,Done
+US-013,FR-014,QR/Barcode Asset Tag Generator & Scanner Search (CR-002),Medium,5,Sprint 3,Done
+US-014,FR-015,Bulk CSV Asset Import with Dry-Run Validation Preview (CR-002),High,8,Sprint 3,Done
+US-015,FR-017,Configurable SLA Policy Matrix & Regional Business Calendars,High,13,Sprint 4,Done
+US-016,"FR-018, FR-019",SLA Pause/Resume Timer Engine & 75%/100% Breach Escalations,High,13,Sprint 4,Done
+US-017,"FR-020, FR-021","In-App Bell Alerts, SMTP Email Templates & User Preferences",High,8,Sprint 4,Done
+US-025,FR-016,60/30/7-Day Warranty & Software License Expiry Scheduler,Medium,5,Sprint 4,Done
+US-018,FR-022,Role-Specific Executive & Support Operational Dashboards,High,13,Sprint 5,Done
+US-019,FR-023,Ad-Hoc & Scheduled CSV/XLSX/PDF Operational Report Exports,High,8,Sprint 5,Done
+US-020,FR-024,Legacy Remedy & Branch Asset CSV ETL Migration & Reconciliation,High,13,Sprint 5,In Progress
+US-021,FR-002,Enterprise Azure AD OIDC SSO Login & Group Mapping (CR-001),High,13,Sprint 5,Blocked
+US-023,"NFR-001, NFR-002","500-User Load Testing, Query Tuning & Pen-Test Remediation",High,13,Sprint 6,Planned
+US-024,"NFR-003, NFR-007","UAT Defect Closure, DR Failover Drill & Production Cutover",High,13,Sprint 6,Planned

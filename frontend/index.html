@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Project Intelligence &amp; Risk Advisor</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("appTheme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+        if (localStorage.getItem("appCompactUi") === "true") {
+          document.documentElement.classList.add("compact-ui");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Deep-Navy Sidebar Navigation -->
+    <aside id="appSidebar" class="app-sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-brand">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">AI Project Intelligence</div>
+            <div class="brand-tag">&amp; Risk Advisor</div>
+          </div>
+        </div>
+        <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="sidebar-nav-section">
+        <div class="sidebar-section-label">Platform</div>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button class="nav-tab active" data-view="dashboardView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-tab" data-view="workspaceView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Workspace</span>
+          </button>
+          <button class="nav-tab" data-view="insightsView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+            <span>Project Insights</span>
+          </button>
+          <button class="nav-tab" data-view="documentationView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Documentation</span>
+          </button>
+          <button class="nav-tab" data-view="healthView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Project Health</span>
+          </button>
+          <button class="nav-tab" data-view="risksView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Risk Analysis</span>
+          </button>
+          <button class="nav-tab" data-view="settingsView">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-project-card" id="sidebarProjectCard">
+          <div class="sidebar-project-label">Active Project</div>
+          <div class="sidebar-project-name" id="sidebarProjectName">No project selected</div>
+          <div class="sidebar-project-meta" id="sidebarProjectMeta">0 docs &bull; 0 sections</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="header-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="systemStatusText">Connecting...</span>
+          </div>
+          <div class="sidebar-engine-note" id="sidebarEngineNote">Project Intelligence Engine</div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Main Right Content Shell -->
+    <div class="content-area">
+      <!-- Consistent Enterprise Content Header -->
+      <header class="content-topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebarToggleBtn" class="mobile-menu-btn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h2 class="topbar-title" id="topHeaderTitle">Dashboard</h2>
+            <p class="topbar-subtitle" id="topHeaderDesc">Platform overview, project portfolio metrics, and recent workspace activity.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="topbarProjectBadge" class="topbar-project-pill" data-jump="workspaceView" title="Switch or manage active project">
+            <span class="pill-dot"></span>
+            <span id="topbarProjectText">No Project Selected</span>
+          </button>
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle light or dark theme" title="Switch Light / Dark Theme">
+            <span id="themeToggleIcon" aria-hidden="true">&#9789;</span>
+            <span id="themeToggleLabel">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="globalToast" class="toast hidden" role="status"></div>
+
+      <!-- Main Page Canvas -->
+      <main class="page-main">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboardView" class="view active">
+          <div class="card hero-banner">
+            <div class="hero-banner-content">
+              <div class="hero-eyebrow">Project Intelligence &amp; Delivery Suite</div>
+              <h1 class="hero-heading">Welcome to AI Project Intelligence &amp; Risk Advisor</h1>
+              <p class="hero-copy">
+                Analyze project documents, understand project requirements, identify risks and generate intelligent project insights using AI.
+              </p>
+              <div class="hero-active-line">
+                <span class="muted-text">Selected Project:</span>
+                <strong id="dashActiveProjectName">None selected</strong>
+                <span class="badge badge-indigo hidden" id="dashActiveProjectBadge">0 docs</span>
+              </div>
+            </div>
+            <div class="hero-quick-cluster">
+              <button type="button" id="dashCreateProjectBtn" class="btn btn-primary">+ Create Project</button>
+              <button type="button" class="btn btn-outline" data-jump="workspaceView">Open Workspace</button>
+            </div>
+          </div>
+
+          <!-- 4 Real Statistics Cards -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Projects</span>
+                <span class="kpi-icon kpi-icon-indigo" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiTotalProjects">--</div>
+              <div class="kpi-foot" id="kpiProjectsFoot">Loading projects...</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Documents</span>
+                <span class="kpi-icon kpi-icon-blue" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiTotalDocuments">--</div>
+              <div class="kpi-foot" id="kpiDocumentsFoot">Across all projects</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Knowledge Coverage</span>
+                <span class="kpi-icon kpi-icon-purple" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiTotalChunks">--</div>
+              <div class="kpi-foot" id="kpiChunksFoot">Indexed document sections</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Project Risk / Health</span>
+                <span class="kpi-icon kpi-icon-emerald" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpiHealthStatus">--</div>
+              <div class="kpi-foot" id="kpiHealthFoot">Run analysis on a project</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions Strip -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 class="card-title">Quick Actions</h3>
+                <p class="card-subtitle">Jump directly to common project intelligence workflows.</p>
+              </div>
+            </div>
+            <div class="quick-actions-grid">
+              <button type="button" id="qaSelectCreateBtn" class="qa-tile" data-jump="workspaceView">
+                <span class="qa-title">Create or Select Project</span>
+                <span class="qa-desc">Manage isolated workspaces</span>
+              </button>
+              <button type="button" id="qaUploadDocsBtn" class="qa-tile" data-jump="workspaceView">
+                <span class="qa-title">Upload Project Documents</span>
+                <span class="qa-desc">PDF, DOCX, CSV, or TXT</span>
+              </button>
+              <button type="button" id="qaAnalyzeBtn" class="qa-tile qa-tile-accent">
+                <span class="qa-title" id="qaAnalyzeTitle">Analyze Project</span>
+                <span class="qa-desc">Run Scope, Risk, Blocker &amp; Health</span>
+              </button>
+              <button type="button" class="qa-tile" data-jump="insightsView">
+                <span class="qa-title">Open Project Insights</span>
+                <span class="qa-desc">Scope, deliverables &amp; findings</span>
+              </button>
+              <button type="button" class="qa-tile" data-jump="risksView">
+                <span class="qa-title">View Risk Analysis</span>
+                <span class="qa-desc">Severity tiers &amp; mitigation</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Portfolio & Real Activity -->
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-title">Project Workspaces</h3>
+                  <p class="card-subtitle">Click a project to inspect its isolated intelligence layer.</p>
+                </div>
+                <span class="badge badge-neutral" id="dashProjectCountBadge">0</span>
+              </div>
+              <div id="dashProjectList" class="stack-cards">
+                <div class="empty-inline">No projects created yet.</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-title">Recent Activity</h3>
+                  <p class="card-subtitle">Recorded project creation, upload, and analysis events.</p>
+                </div>
+              </div>
+              <div id="dashActivityList" class="activity-list">
+                <div class="empty-inline">No activity recorded yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WORKSPACE VIEW -->
+        <section id="workspaceView" class="view">
+          <!-- Empty First-Run Banner -->
+          <section id="emptyProjectState" class="card empty-hero hidden">
+            <div class="empty-hero-badge">Multi-Project Workspace</div>
+            <h1>Start by creating your first project</h1>
+            <p>Upload up to 6 project documents (PDF, DOCX, CSV, TXT) per batch. Each project maintains its own isolated knowledge base.</p>
+            <button type="button" id="emptyCreateProjectBtn" class="btn btn-primary">+ Create Project</button>
+          </section>
+
+          <!-- Project Selection & Metadata Card -->
+          <div class="card project-header-card">
+            <div class="project-controls-row">
+              <div class="project-picker-wrap">
+                <label for="projectSelector" class="field-label">Selected Project</label>
+                <div class="picker-inline">
+                  <select id="projectSelector" class="select-input"></select>
+                  <button type="button" id="openCreateProjectBtn" class="btn btn-primary btn-sm">+ Create Project</button>
+                  <button type="button" id="deleteProjectBtn" class="btn btn-outline-danger btn-sm hidden">Delete Project</button>
+                </div>
+              </div>
+              <div class="analyze-cta-wrap">
+                <button type="button" id="analyzeProjectBtn" class="btn btn-gradient">
+                  <span id="analyzeBtnText">Analyze Project</span>
+                  <span id="analyzeSpinner" class="spinner hidden"></span>
+                </button>
+              </div>
+            </div>
+
+            <div id="projectMetaPanel" class="project-meta-panel hidden">
+              <div class="project-meta-main">
+                <h1 class="project-title" id="wsProjectName">Project Workspace</h1>
+                <p class="project-desc" id="wsProjectDesc">No description provided.</p>
+              </div>
+              <div class="project-meta-pills">
+                <span class="meta-pill"><strong>ID:</strong> <code id="wsProjectId">-</code></span>
+                <span class="meta-pill"><strong>Created:</strong> <span id="wsProjectDate">-</span></span>
+                <span class="meta-pill meta-pill-indigo"><strong>Sections:</strong> <span id="wsProjectChunks">0</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Knowledge Summary Strip -->
+          <div class="vector-strip-grid" id="wsVectorStrip">
+            <div class="card mini-stat-card">
+              <span class="stat-label">Processed Documents</span>
+              <span class="mini-stat-value" id="wsVectorDocsCount">0</span>
+            </div>
+            <div class="card mini-stat-card">
+              <span class="stat-label">Indexed Sections</span>
+              <span class="mini-stat-value" id="wsVectorChunksCount">0</span>
+            </div>
+            <div class="card mini-stat-card">
+              <span class="stat-label">Knowledge Base Status</span>
+              <span class="mini-stat-status" id="wsVectorStatusText">Ready</span>
+            </div>
+          </div>
+
+          <!-- Processing Progress Banner -->
+          <div id="analysisProgressCard" class="card progress-banner hidden">
+            <div class="progress-banner-row">
+              <span class="spinner spinner-indigo"></span>
+              <div>
+                <strong id="analysisProgressTitle">Running Project Intelligence Analysis...</strong>
+                <p class="muted-text" id="analysisProgressDesc">Evaluating scope, risks, blockers, health score, and project documentation.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Document Upload -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-title" id="uploadCardTitle">Upload Project Documents</h2>
+                <p class="card-subtitle">Up to 6 files per batch (PDF, DOCX, CSV, TXT). Upload incrementally anytime without overwriting existing project knowledge.</p>
+              </div>
+              <span class="badge badge-indigo" id="docCountBadge">0 documents</span>
+            </div>
+
+            <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload project documents">
+              <div class="drop-icon">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-prompt"><strong id="dropPromptAction">Click to browse up to 6 files</strong> or drag &amp; drop here</p>
+              <p class="drop-hint">PDF, DOCX, CSV, TXT &bull; Max 25 MB per file &bull; Duplicate files skipped automatically</p>
+              <input type="file" id="fileInput" accept=".pdf,.docx,.csv,.txt" multiple class="hidden">
+            </div>
+
+            <div id="uploadQueueBox" class="queue-box hidden">
+              <div class="queue-header">
+                <span id="queueCountText">0 files selected</span>
+                <button type="button" id="clearQueueBtn" class="btn-link">Clear</button>
+              </div>
+              <ul id="uploadQueueList" class="queue-list"></ul>
+              <div id="uploadProgressWrap" class="progress-wrap hidden">
+                <div class="progress-track"><div id="uploadProgressFill" class="progress-fill"></div></div>
+                <span id="uploadProgressText" class="progress-text">Uploading &amp; processing...</span>
+              </div>
+              <button type="button" id="uploadAllBtn" class="btn btn-primary">
+                <span id="uploadAllText">Upload &amp; Process Documents</span>
+                <span id="uploadAllSpinner" class="spinner hidden"></span>
+              </button>
+            </div>
+
+            <div id="uploadFeedback" class="alert hidden"></div>
+
+            <div class="table-wrap" style="margin-top: 18px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Document Name</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Sections</th>
+                    <th>Uploaded</th>
+                    <th>Processing Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="documentsTableBody">
+                  <tr><td colspan="7" class="empty-cell">No documents indexed for this project yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Post-Processing Analysis Summary -->
+          <div id="workspaceSummaryCard" class="card hidden">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-title">Latest Analysis Summary</h2>
+                <p class="card-subtitle" id="wsSummaryTimestamp">Latest intelligence run</p>
+              </div>
+              <span class="badge" id="wsHealthBadge">--</span>
+            </div>
+
+            <div class="summary-stats-row">
+              <div class="stat-box">
+                <span class="stat-label">Health Score</span>
+                <span class="stat-value" id="wsSummaryHealth">--</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Deliverables</span>
+                <span class="stat-value" id="wsSummaryDeliverables">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Risks Detected</span>
+                <span class="stat-value" id="wsSummaryRisks">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Active Blockers</span>
+                <span class="stat-value" id="wsSummaryBlockers">0</span>
+              </div>
+            </div>
+
+            <p class="summary-goal" id="wsSummaryGoal"></p>
+
+            <div class="summary-links">
+              <button type="button" class="btn btn-outline btn-sm" data-jump="insightsView">Open Project Insights &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-jump="risksView">Open Risk Analysis &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-jump="documentationView">Open Documentation &rarr;</button>
+              <button type="button" class="btn btn-outline btn-sm" data-jump="healthView">Open Project Health &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PROJECT INSIGHTS VIEW -->
+        <section id="insightsView" class="view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Project Insights</h1>
+              <p class="view-subtitle">Structured multi-agent findings grounded in <strong id="insightsProjectName">selected project</strong>.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="refreshInsightsBtn" class="btn btn-primary btn-sm">
+                <span id="refreshInsightsText">Analyze / Refresh Insights</span>
+                <span id="refreshInsightsSpinner" class="spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab active" data-subtab="tabScope">Scope &amp; Requirements</button>
+            <button class="subtab" data-subtab="tabRisk">Challenges &amp; Forecast</button>
+            <button class="subtab" data-subtab="tabBlocker">Blockers &amp; Actions</button>
+          </div>
+          <div id="tabScope" class="subtab-panel active">
+            <div id="scopeResultArea" class="stack-cards">
+              <div class="card empty-card">Run <strong>Analyze Project</strong> to inspect project summary, requirements, and deliverables.</div>
+            </div>
+          </div>
+          <div id="tabRisk" class="subtab-panel">
+            <div id="riskResultArea" class="stack-cards">
+              <div class="card empty-card">Run <strong>Analyze Project</strong> to inspect technical insights, potential challenges, and delivery dependencies.</div>
+            </div>
+          </div>
+          <div id="tabBlocker" class="subtab-panel">
+            <div id="blockerResultArea" class="stack-cards">
+              <div class="card empty-card">Run <strong>Analyze Project</strong> to inspect blockers, pending decisions, and action items.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DOCUMENTATION VIEW (Document Library + Generated Documentation) -->
+        <section id="documentationView" class="view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Documentation</h1>
+              <p class="view-subtitle">Project-isolated document library and AI-generated specifications, risk registers, and action items.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="regenDocsBtn" class="btn btn-outline btn-sm">
+                <span id="regenDocsText">Regenerate AI Docs</span>
+                <span id="regenDocsSpinner" class="spinner spinner-indigo hidden"></span>
+              </button>
+              <button type="button" id="exportDocsMdBtn" class="btn btn-outline btn-sm">Export MD</button>
+              <button type="button" id="exportDocsJsonBtn" class="btn btn-primary btn-sm">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab active" data-subtab="docLibraryPanel">Document Library</button>
+            <button class="subtab" data-subtab="docUserStories">User Stories</button>
+            <button class="subtab" data-subtab="docRiskRegister">Risk Register</button>
+            <button class="subtab" data-subtab="docActionItems">Action Items</button>
+          </div>
+
+          <!-- Project Document Library (Search, Filter, Inspect, Delete) -->
+          <div id="docLibraryPanel" class="subtab-panel active">
+            <div class="card">
+              <div class="filter-toolbar">
+                <div class="search-input-wrap">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="docSearchInput" class="search-input" placeholder="Search documents by filename...">
+                </div>
+                <select id="docTypeFilter" class="select-input select-sm" aria-label="Filter by file type">
+                  <option value="all">All File Types</option>
+                  <option value="PDF">PDF</option>
+                  <option value="DOCX">DOCX</option>
+                  <option value="CSV">CSV</option>
+                  <option value="TXT">TXT</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" data-jump="workspaceView">+ Upload Files</button>
+              </div>
+              <div class="table-wrap" style="margin-top: 14px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Document Name</th>
+                      <th>Type</th>
+                      <th>Project Association</th>
+                      <th>Upload Date</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="docLibraryTableBody">
+                    <tr><td colspan="6" class="empty-cell">Select a project with uploaded documents to browse them here.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="docUserStories" class="subtab-panel">
+            <div id="docStoriesArea" class="stack-cards">
+              <div class="card empty-card">User stories will appear here after analysis or clicking <strong>Regenerate AI Docs</strong>.</div>
+            </div>
+          </div>
+          <div id="docRiskRegister" class="subtab-panel">
+            <div id="docRiskArea" class="stack-cards">
+              <div class="card empty-card">Risk register entries will appear here after generation.</div>
+            </div>
+          </div>
+          <div id="docActionItems" class="subtab-panel">
+            <div id="docActionsArea" class="stack-cards">
+              <div class="card empty-card">Action items will appear here after generation.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PROJECT HEALTH VIEW -->
+        <section id="healthView" class="view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Project Health</h1>
+              <p class="view-subtitle">Explainable 5-dimension health evaluation grounded in extracted project evidence.</p>
+            </div>
+            <button type="button" id="recalcHealthBtn" class="btn btn-outline btn-sm">
+              <span id="recalcHealthText">Recalculate Health</span>
+              <span id="recalcHealthSpinner" class="spinner spinner-indigo hidden"></span>
+            </button>
+          </div>
+          <div id="healthContentArea" class="stack-cards">
+            <div class="card empty-card">Run <strong>Analyze Project</strong> to compute the 5-dimension health score.</div>
+          </div>
+        </section>
+
+        <!-- 6. RISK ANALYSIS VIEW -->
+        <section id="risksView" class="view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Risk Analysis</h1>
+              <p class="view-subtitle">Categorized risks, severity distribution, potential impacts, and mitigation strategies.</p>
+            </div>
+            <div class="header-actions">
+              <div class="risk-filter-group" role="group" aria-label="Filter risks by severity">
+                <button type="button" class="filter-pill active" data-risk-filter="all">All</button>
+                <button type="button" class="filter-pill" data-risk-filter="high">High</button>
+                <button type="button" class="filter-pill" data-risk-filter="medium">Medium</button>
+                <button type="button" class="filter-pill" data-risk-filter="low">Low</button>
+              </div>
+              <button type="button" id="reanalyzeRisksBtn" class="btn btn-primary btn-sm">
+                <span id="reanalyzeRisksText">Refresh Risk Analysis</span>
+                <span id="reanalyzeRisksSpinner" class="spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+          <div id="riskAnalysisContentArea" class="stack-cards">
+            <div class="card empty-card">Run <strong>Analyze Project</strong> to inspect project risks organized by High, Medium, and Low severity.</div>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS VIEW -->
+        <section id="settingsView" class="view">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Settings</h1>
+              <p class="view-subtitle">Appearance preferences and active platform configuration.</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <h3 class="card-title">Appearance &amp; Theme</h3>
+              <p class="card-subtitle" style="margin-bottom: 16px;">Your selected theme is saved automatically and restored across sessions.</p>
+
+              <div class="theme-choice-grid">
+                <button type="button" class="theme-option-card" id="setLightThemeBtn" data-set-theme="light">
+                  <div class="theme-swatch theme-swatch-light">
+                    <div class="swatch-nav"></div>
+                    <div class="swatch-body"><span></span><span></span></div>
+                  </div>
+                  <div class="theme-option-meta">
+                    <strong>Light Theme</strong>
+                    <span class="muted-text">Off-white canvas, deep navy sidebar</span>
+                  </div>
+                </button>
+
+                <button type="button" class="theme-option-card" id="setDarkThemeBtn" data-set-theme="dark">
+                  <div class="theme-swatch theme-swatch-dark">
+                    <div class="swatch-nav"></div>
+                    <div class="swatch-body"><span></span><span></span></div>
+                  </div>
+                  <div class="theme-option-meta">
+                    <strong>Dark Theme</strong>
+                    <span class="muted-text">Charcoal surfaces, high contrast</span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Compact Interface Density</strong>
+                  <p class="muted-text">Tighter card padding and table rows for dense analysis screens.</p>
+                </div>
+                <label class="switch-control">
+                  <input type="checkbox" id="compactModeToggle">
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Platform Service Status</h3>
+              <p class="card-subtitle" style="margin-bottom: 14px;">Read-only operational status for your active workspace service.</p>
+              <div class="runtime-spec-list">
+                <div class="spec-row"><span>Service Status</span><strong id="setBackendStatus">Checking...</strong></div>
+                <div class="spec-row"><span>AI Provider</span><strong id="setLlmProvider">-</strong></div>
+                <div class="spec-row"><span>AI Model</span><strong id="setLlmModel">-</strong></div>
+                <div class="spec-row"><span>Workspace Isolation</span><strong>Project-Specific Knowledge Base</strong></div>
+                <div class="spec-row"><span>Supported Formats</span><strong>PDF, DOCX, CSV, TXT</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Floating Project AI Assistant (Accessible on Every Page) -->
+  <div class="floating-assistant-root" id="floatingAssistantRoot">
+    <button type="button" id="assistantLauncherBtn" class="assistant-launcher" aria-label="Open Project AI Assistant">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Project AI Assistant</span>
+    </button>
+
+    <section id="assistantPopup" class="assistant-popup hidden" role="dialog" aria-label="Project AI Assistant">
+      <header class="assistant-header">
+        <div class="assistant-title-wrap">
+          <div class="assistant-avatar" aria-hidden="true">AI</div>
+          <div>
+            <div class="assistant-name">AI Project Assistant</div>
+            <div class="assistant-project-name" id="assistantProjectName">Ask questions about your project</div>
+          </div>
+        </div>
+        <div class="assistant-controls">
+          <button type="button" id="assistantClearBtn" class="assistant-ctrl-btn" title="Clear conversation">Clear</button>
+          <button type="button" id="assistantMinimizeBtn" class="assistant-ctrl-btn" title="Minimize" aria-label="Minimize">&minus;</button>
+          <button type="button" id="assistantCloseBtn" class="assistant-ctrl-btn" title="Close" aria-label="Close">&times;</button>
+        </div>
+      </header>
+
+      <div id="assistantBody" class="assistant-body">
+        <div class="assistant-welcome" id="assistantWelcome">
+          Ask questions grounded strictly in <strong id="assistantWelcomeProject">your selected project</strong>'s uploaded documents.
+        </div>
+
+        <div class="assistant-suggestions" id="assistantSuggestions">
+          <button type="button" class="chip-btn" data-q="What is the current project status?">Project status?</button>
+          <button type="button" class="chip-btn" data-q="What are the biggest project risks?">Biggest risks?</button>
+          <button type="button" class="chip-btn" data-q="Which tasks are pending?">Pending tasks?</button>
+          <button type="button" class="chip-btn" data-q="What are the major project blockers?">Major blockers?</button>
+          <button type="button" class="chip-btn" data-q="What should our team prioritize next?">Prioritize next?</button>
+        </div>
+
+        <div id="assistantMessages" class="assistant-messages"></div>
+
+        <div id="assistantLoading" class="assistant-loading hidden">
+          <span class="spinner spinner-indigo"></span>
+          <span>Analyzing project documents...</span>
+        </div>
+
+        <form id="assistantForm" class="assistant-input-row">
+          <textarea id="assistantInput" class="assistant-input" rows="2" placeholder="Ask about your project... (Enter to send, Shift+Enter for new line)" required></textarea>
+          <button type="submit" id="assistantSendBtn" class="btn btn-primary btn-sm">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Create Project Modal -->
+  <div id="createProjectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="createModalTitle">Create New Project</h3>
+        <button type="button" class="btn-icon-close" id="closeCreateModalBtn">&times;</button>
+      </div>
+      <form id="createProjectForm">
+        <div class="form-group">
+          <label for="newProjectName">Project Name *</label>
+          <input type="text" id="newProjectName" maxlength="120" placeholder="e.g., Customer Onboarding Portal" required>
+        </div>
+        <div class="form-group">
+          <label for="newProjectDesc">Project Description (Optional)</label>
+          <textarea id="newProjectDesc" rows="3" maxlength="1000" placeholder="Goals, scope, or team summary..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="cancelCreateModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Document Inspection Modal -->
+  <div id="docDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="docDetailTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="docDetailTitle">Document Inspection</h3>
+        <button type="button" class="btn-icon-close" id="closeDocDetailBtn">&times;</button>
+      </div>
+      <div id="docDetailBody" class="runtime-spec-list"></div>
+      <div class="modal-footer" style="margin-top: 16px;">
+        <button type="button" class="btn btn-primary btn-sm" id="doneDocDetailBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle">Confirm Deletion</h3>
+        <button type="button" class="btn-icon-close" id="closeDeleteModalBtn">&times;</button>
+      </div>
+      <p id="deleteModalMessage" class="modal-body-text"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
