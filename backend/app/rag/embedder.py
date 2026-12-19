@@ -36,17 +36,14 @@ class EmbeddingGenerator:
         prev_offline = os.environ.get("HF_HUB_OFFLINE")
         try:
             os.environ["HF_HUB_OFFLINE"] = "1"
-        self._model = SentenceTransformer(
-          model_name_or_path=model_name,
-          device=device or "cpu",
-          local_files_only=True
+        self._model = SentenceTransformer(model_name_or_path=model_name,device=device or "cpu",local_files_only=True
          )
         except Exception:
             if prev_offline is None:
                 os.environ.pop("HF_HUB_OFFLINE", None)
             else:
                 os.environ["HF_HUB_OFFLINE"] = prev_offline
-            self._model = SentenceTransformer(model_name_or_path=model_name, device=device)
+        self._model = SentenceTransformer(model_name_or_path=model_name,device=device or "cpu")
         finally:
             if prev_offline is None:
                 os.environ.pop("HF_HUB_OFFLINE", None)
