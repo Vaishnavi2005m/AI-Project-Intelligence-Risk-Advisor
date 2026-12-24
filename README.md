@@ -390,15 +390,15 @@ All screenshots below were captured from the running FastAPI application using t
 
 **Note:** AI-generated outputs shown in these screenshots were produced using the context-grounded mock provider, not a live external LLM API.
 
-### Dashboard Overview & Risk Analysis (Light & Dark Themes)
-| Dashboard Landing Page | Dedicated Risk Analysis (Dark Theme) |
+### Dashboard Overview & Risk Analysis 
+| Dashboard Landing Page | Dedicated Risk Analysis  |
 | :---: | :---: |
-| ![Dashboard Overview](docs/screenshots/09_dashboard_overview.png) | ![Risk Analysis Dark Theme](docs/screenshots/10_risk_analysis_dark_theme.png) |
+| ![Dashboard Overview](docs/screenshots/09_dashboard_overview.png) | ![Risk Analysis ](docs/screenshots/08_risk_analysis.png) |
 
-### Project Workspace & Multi-Document Upload
-| Project Workspace | Multi-Document Upload Queue |
-| :---: | :---: |
-| ![Project Workspace](docs/screenshots/01_project_workspace.png) | ![Multi-Document Upload](docs/screenshots/08_multi_document_upload.png) |
+### Project Workspace
+| Project Workspace 
+| :---: | 
+| ![Project Workspace](docs/screenshots/01_project_workspace.png) 
 
 ### Project Insights (Scope, Risk Intelligence, Blockers & Actions)
 | Scope & Deliverables | Risk Intelligence |
